@@ -1,0 +1,35 @@
+.aether-learning-view {
+  --aether-accent: var(--interactive-accent, #58d7e6);
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px clamp(18px, 4vw, 48px) 48px;
+}
+
+.aether-header { margin-bottom: 24px; }
+.aether-eyebrow { color: var(--aether-accent); font: 10px var(--font-monospace); letter-spacing: .12em; }
+.aether-header h1 { margin: 10px 0 6px; font-size: 30px; font-weight: 550; }
+.aether-header p, .aether-empty { color: var(--text-muted); font-size: 13px; }
+.aether-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 24px 0 32px; border: 1px solid var(--background-modifier-border); border-radius: 8px; overflow: hidden; }
+.aether-metric { padding: 14px 16px; border-right: 1px solid var(--background-modifier-border); background: var(--background-secondary); }
+.aether-metric:last-child { border-right: 0; }
+.aether-metric-label, .aether-metric-detail { color: var(--text-muted); font: 10px var(--font-monospace); }
+.aether-metric-value { margin: 7px 0; font-size: 24px; font-variant-numeric: tabular-nums; }
+.aether-columns { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(250px, .85fr); gap: 36px; }
+.aether-section { margin: 0 0 28px; }
+.aether-section h2, .aether-health h2 { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
+.aether-subject-list { border-top: 1px solid var(--background-modifier-border); }
+.aether-subject-row, .aether-note-row { padding: 12px 4px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--background-modifier-border); cursor: pointer; }
+.aether-subject-row:hover, .aether-note-row:hover { background: var(--background-modifier-hover); }
+.aether-subject-name, .aether-note-title { color: var(--text-normal); font-size: 13px; font-weight: 550; }
+.aether-subject-meta, .aether-note-detail, .aether-subject-count { color: var(--text-muted); font-size: 11px; }
+.aether-note-row { align-items: start; }
+.aether-note-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aether-note-detail { flex: 0 0 auto; }
+.aether-health { padding-top: 18px; border-top: 1px solid var(--background-modifier-border); color: var(--text-muted); font-size: 12px; }
+.aether-health button { margin-top: 12px; }
+@media (max-width: 720px) {
+  .aether-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .aether-metric:nth-child(2) { border-right: 0; }
+  .aether-metric:nth-child(-n+2) { border-bottom: 1px solid var(--background-modifier-border); }
+  .aether-columns { grid-template-columns: 1fr; gap: 8px; }
+}

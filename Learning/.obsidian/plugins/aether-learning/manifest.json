@@ -1,0 +1,9 @@
+{
+  "id": "aether-learning",
+  "name": "Aether Learning",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "A local-first learning dashboard and dynamic knowledge index for this vault.",
+  "author": "Pavan Yendluri",
+  "isDesktopOnly": false
+}

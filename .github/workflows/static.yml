@@ -38,7 +38,7 @@ jobs:
       - name: Assemble Pages artifact
         run: |
           mkdir -p _site
-          rsync -a --exclude='.git/' --exclude='.github/' --exclude='scripts/' --exclude='tests/' --exclude='learning-app/' --exclude='_site/' ./ _site/
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='scripts/' --exclude='tests/' --exclude='learning-app/' --exclude='_site/' --exclude='Learning/.obsidian/' ./ _site/
           mkdir -p _site/Learning/assets
           cp learning-app/index.html _site/Learning/index.html
           cp -R learning-app/assets/. _site/Learning/assets/

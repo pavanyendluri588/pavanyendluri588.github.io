@@ -25,3 +25,9 @@ python scripts/build_learning_manifest.py --source-dir Learning --output-dir _si
 python -m unittest tests.test_learning_discovery
 node --check learning-app/assets/js/aether.js
 ```
+
+## Obsidian Vault
+
+`Learning/` is also registered locally as an Obsidian vault. Its native plugin foundation is in `Learning/.obsidian/plugins/aether-learning/`; unlike the Pages app, it runs inside Obsidian and uses the Vault and Metadata Cache APIs. It builds an in-memory index from Markdown and refreshes it as notes change. It does not write to or reorganize notes. The plugin's required `manifest.json` describes the Obsidian plugin itself; it is not a content registry or note index.
+
+The local Obsidian settings enable Aether Learning. Since Obsidian was already open while the plugin files were installed, reload Obsidian to load it, then use the command palette entries **Open Learning OS dashboard**, **Search learning notes**, and **Refresh learning index**. The GitHub Pages workflow excludes `.obsidian/` from the public site artifact.
