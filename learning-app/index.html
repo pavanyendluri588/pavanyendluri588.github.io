@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A filesystem-driven personal learning and knowledge system.">
+  <meta name="theme-color" content="#080d13">
+  <title>AETHER LEARNING</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/learning.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }, options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script defer src="assets/js/aether.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/index.md" aria-label="Learning library home">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>AETHER<span class="brand-period"> / </span>LEARNING</span>
+    </a>
+    <div class="search-wrap">
+      <label class="search-box" for="search-input">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="search-input" type="search" placeholder="Search knowledge..." autocomplete="off" aria-label="Search all notes" aria-controls="search-results">
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <div class="top-actions">
+      <button id="theme-toggle" class="icon-button" type="button" title="Switch color theme" aria-label="Switch color theme">◐</button>
+      <button id="density-toggle" class="icon-button" type="button" title="Toggle interface density" aria-label="Toggle interface density">↕</button>
+      <a class="site-link" href="../">Portfolio <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <div class="reading-progress-track" aria-hidden="true"><span id="reading-progress"></span></div>
+
+  <div class="workspace">
+    <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav class="activity-rail" aria-label="Quick views">
+      <button type="button" data-view="dashboard" aria-label="Command center" title="Command center">⌂</button>
+      <button type="button" data-view="graph" aria-label="Knowledge graph" title="Knowledge graph">⌘</button>
+      <button type="button" data-view="inbox" aria-label="Capture inbox" title="Capture inbox">＋</button>
+      <button type="button" data-view="journal" aria-label="Learning journal" title="Learning journal">≋</button>
+      <span class="rail-spacer"></span>
+      <button type="button" data-view="quiz" aria-label="Quiz mode" title="Quiz mode">?</button>
+      <button type="button" data-view="review" aria-label="Review queue" title="Review queue">◷</button>
+      <button type="button" data-view="insights" aria-label="Library health" title="Library health">⚙</button>
+    </nav>
+    <aside id="sidebar" class="sidebar" aria-label="Knowledge library navigation">
+      <div class="sidebar-heading">
+        <span>WORKSPACE</span>
+        <span id="note-count" class="note-count"></span>
+      </div>
+      <nav class="app-nav" aria-label="Workspace views">
+        <button class="app-nav-link active" data-view="dashboard" type="button"><span>⌂</span> Command center</button>
+        <button class="app-nav-link" data-view="graph" type="button"><span>⌘</span> Knowledge graph</button>
+        <button class="app-nav-link" data-view="quiz" type="button"><span>?</span> Quiz mode</button>
+        <button class="app-nav-link" data-view="review" type="button"><span>◷</span> Review queue <span id="due-count" class="nav-count"></span></button>
+        <button class="app-nav-link" data-view="insights" type="button"><span>▤</span> Library health</button>
+        <button class="app-nav-link" data-view="inbox" type="button"><span>＋</span> Capture inbox</button>
+        <button class="app-nav-link" data-view="journal" type="button"><span>≋</span> Learning journal</button>
+      </nav>
+      <div class="sidebar-heading library-heading"><span>DISCOVERED FILES</span><span class="live-dot"></span></div>
+      <nav id="tree" class="tree" aria-label="Subjects"></nav>
+      <div class="sidebar-foot"><span class="live-dot"></span><span>FILESYSTEM INDEXED</span></div>
+    </aside>
+    <main class="reading-area">
+      <div class="reading-layout">
+        <article id="article" class="article" aria-live="polite">
+          <div class="loading-state">Opening your library<span>...</span></div>
+        </article>
+        <aside class="toc-panel" aria-label="On this page">
+          <div class="toc-title">ON THIS PAGE</div>
+          <nav id="toc" class="toc"></nav>
+        </aside>
+      </div>
+      <footer class="reader-footer">
+        <span>Knowledge stays in Markdown. Personal activity stays in this browser.</span>
+        <a href="../">Pavan Yendluri <span aria-hidden="true">↗</span></a>
+      </footer>
+    </main>
+  </div>
+  <div id="scrim" class="scrim"></div>
+</body>
+</html>

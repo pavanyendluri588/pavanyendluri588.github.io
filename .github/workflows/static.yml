@@ -31,13 +31,22 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Assemble Pages artifact
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='scripts/' --exclude='tests/' --exclude='learning-app/' --exclude='_site/' ./ _site/
+          mkdir -p _site/Learning/assets
+          cp learning-app/index.html _site/Learning/index.html
+          cp -R learning-app/assets/. _site/Learning/assets/
+          python3 scripts/build_learning_manifest.py --source-dir Learning --output-dir _site/Learning --strict-links
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: '.'
+          path: '_site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
